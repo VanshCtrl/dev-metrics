@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevMetrics // Structural String Analyzer</title>
+    <style>
+        :root {
+            --bg-main: #080c14;
+            --bg-card: #0f1624;
+            --accent-blue: #2563eb;
+            --accent-glow: #3b82f6;
+            --text-light: #f3f4f6;
+            --text-muted: #6b7280;
+            --border: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: 1px;
+            color: var(--accent-glow);
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 160px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 12px;
+            box-sizing: border-box;
+            font-family: monospace;
+            font-size: 14px;
+            border-radius: 6px;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 600px) {
+            .metrics-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .metric-box {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--accent-glow);
+            font-family: monospace;
+        }
+
+        .metric-lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .density-list {
+            margin-top: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .density-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #111827;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>DEV_METRICS // CORE_ANALYZER</h1>
+        <p style="color: var(--text-muted); margin: 5px 0 0 0; font-size: 12px;">Real-time text architecture & lexical density parsing pipeline.</p>
+    </header>
+
+    <div class="main-layout">
+        <div class="card">
+            <textarea id="payload-input" placeholder="Paste data stream or raw source blocks here for evaluation..." oninput="runMetricsPipeline()"></textarea>
+            
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <div class="metric-val" id="meta-chars">0</div>
+                    <div class="metric-lbl">Characters</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val" id="meta-words">0</div>
+                    <div class="metric-lbl">Words</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val" id="meta-lines">0</div>
+                    <div class="metric-lbl">Paragraphs</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-val" id="meta-time">0s</div>
+                    <div class="metric-lbl">Read Time</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 style="font-size: 14px; margin-top: 0; color: var(--accent-glow); text-transform: uppercase;">Character Frequency Density Array</h2>
+            <div class="density-list" id="density-matrix">
+                <div style="color: var(--text-muted); font-style: italic;">Awaiting string evaluation payloads...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="analyzer.js"></script>
+</body>
+</html>
